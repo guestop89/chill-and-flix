@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<defs>
+ <linearGradient id="laser"><stop stop-color="#22cde9"/><stop offset=".5" stop-color="#9770ff"/><stop offset="1" stop-color="#f85aba"/></linearGradient>
+ <radialGradient id="arcade"><stop stop-color="#b132a7" stop-opacity=".49"/><stop offset="1" stop-color="#261643" stop-opacity="0"/></radialGradient>
+ <pattern id="chips" width="144" height="117" patternUnits="userSpaceOnUse"><path d="M22 26h19m-9.5-9.5v19m65 41h12v12h-12Z" opacity=".32" stroke="url(#laser)" fill="none"/></pattern>
+ <g id="orb" fill="none" stroke="url(#laser)"><circle r="76"/><circle r="61"/><path d="M-67 0H67M-61-20H61M-52-39H52M-61 20H61M-52 39H52"/></g>
+</defs>
+<rect width="1600" height="1000" fill="url(#chips)"/>
+<ellipse cx="1460" cy="560" rx="380" ry="440" fill="url(#arcade)"/><ellipse cx="137" cy="320" rx="365" ry="440" fill="url(#arcade)"/>
+<g fill="none" stroke="url(#laser)" opacity=".63"><path d="M-30 193 118 30l142 170-104 167Z" stroke-width="3"/><path d="M-54 202 116-3l169 200-126 199Z" stroke-width="1.5" stroke-dasharray="6 8"/><path d="M1401 368h92l45-60h94m-241 153 56-49 70 17 95-68M0 648l93 21 49-57 74 16 52-54M0 789l159-77 104 27 80-47" stroke-width="2"/><g stroke-width="2"><path d="M0 810h1600M0 836h1600M0 870h1600M0 920h1600M0 990h1600"/><path d="m760 795-760 205m783-205-427 205m439-205-148 205m176-205 194 205m-175-205 506 205m-488-205 740 194" opacity=".55"/></g></g>
+<g opacity=".88" stroke-width="2.7"><use href="#orb" transform="translate(1490 159) scale(1.11)"/><use href="#orb" transform="translate(127 544) scale(.62)"/><use href="#orb" transform="translate(1440 700) scale(.71)"/></g>
+<g fill="#ff9cdd" opacity=".75"><circle cx="1480" cy="490" r="5"/><circle cx="1480" cy="518" r="3"/><circle cx="99" cy="380" r="5"/><path d="m1480 556 6 15 15 6-15 6-6 15-6-15-15-6 15-6Z"/></g>
+</svg>

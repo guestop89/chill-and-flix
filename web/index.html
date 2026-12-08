@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chill &amp; Flix</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body data-theme="cwute">
+  <div class="page-backdrop" aria-hidden="true"></div>
+  <header class="bar">
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="37" height="37"> <span>Chill<span class="brand-amp">&amp;</span>Flix</span></a>
+    <nav aria-label="Bibliothèque">
+      <button id="remote" data-section="remote" aria-pressed="true">Accueil</button>
+      <button data-section="film" aria-pressed="false">Films</button>
+      <button data-section="series" aria-pressed="false">Séries</button>
+      <button data-section="anime" aria-pressed="false">Animés</button>
+    </nav>
+    <div class="header-actions"><button class="add" id="add" aria-label="Ajouter des vidéos"><span aria-hidden="true">+</span> Ajouter</button><button id="settings" aria-label="Paramètres">⚙</button></div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="heading">
+      <div class="hero-picture" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+      <div class="cwute-scene" aria-hidden="true">
+        <div class="cwute-orbit"></div>
+        <svg class="cwute-mascot" viewBox="0 0 240 190" fill="none">
+          <defs><linearGradient id="cwute-shell" x1="30" x2="215" y1="20" y2="165" gradientUnits="userSpaceOnUse"><stop stop-color="#9a4d8d"/><stop offset="1" stop-color="#3b173f"/></linearGradient></defs>
+          <path d="M50 63 41 24Q39 12 49 15L84 38m72 0 36-23q10-4 8 9l-10 40" fill="#703762" stroke="#ffc2e0" stroke-width="4"/>
+          <path d="m53 28 7 25 13-12zm136 0-20 13 13 12z" fill="#ffa5c9"/>
+          <rect x="34" y="42" width="172" height="111" rx="31" fill="url(#cwute-shell)" stroke="#ffc2e0" stroke-width="4"/>
+          <rect x="49" y="55" width="142" height="82" rx="23" fill="#25122c" stroke="#e18fbc" stroke-width="2"/>
+          <path d="M76 94q9-11 18 0m52 0q9-11 18 0m-55 7q5 8 11 1 6 7 11-1" stroke="#ffb7dc" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M66 110h8m92 0h8" stroke="#e96ca6" stroke-width="5" stroke-linecap="round"/>
+          <path d="M97 153v12q0 5 5 5h10m32-17v12q0 5-5 5h-10" stroke="#ffc2e0" stroke-width="4" stroke-linecap="round"/>
+          <path d="M106 141h28" stroke="#fca8d3" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="cwute-sticker">:3</span><span class="cwute-sticker">:D</span>
+        <span class="cwute-sticker">&gt;w&lt;</span><span class="cwute-sticker">^_^</span>
+        <span class="cwute-sticker">♡</span><span class="cwute-sticker">:P</span>
+        <b class="cwute-star">✦</b><b class="cwute-star">✧</b><b class="cwute-star">✿</b>
+      </div>
+      <div class="hero-copy">
+        <p id="source" class="eyebrow">Cinéma à la maison</p>
+        <h1 id="heading">Films &amp; séries</h1>
+        <p id="description">Tes films, séries et animés, à l’affiche de ton cinéma privé.</p>
+        <a class="hero-link" href="#shelf-title">Voir la vidéothèque <span aria-hidden="true">↓</span></a>
+      </div>
+      <button class="light" id="light" aria-pressed="true">✦ Lumière</button>
+    </section>
+    <div class="cwute-garland" aria-hidden="true"><span>✦</span><span>:3</span><span>♡</span><span>^_^</span><span>✿</span><span>:D</span><span>♡</span><span>✧</span></div>
+    <section id="player-panel" class="player" aria-labelledby="playing" hidden>
+      <div class="player-heading"><h2 id="playing"></h2><button id="close-player">Fermer le lecteur</button></div>
+      <video id="video" controls playsinline preload="metadata"></video>
+      <p id="playback-error" role="status"></p>
+    </section>
+    <section class="shelf" aria-labelledby="shelf-title">
+      <div class="shelf-heading">
+        <div><p class="eyebrow">À l’affiche</p><h2 id="shelf-title">La vidéothèque</h2></div>
+        <p id="disks" class="disks" role="status"></p>
+      </div>
+      <div class="toolbar">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" aria-label="Rechercher un titre" type="search" placeholder="Rechercher un titre…"></label>
+        <button id="reload">↻ Actualiser</button>
+        <button class="add" id="add-shelf" aria-label="Ajouter des vidéos à la vidéothèque"><span aria-hidden="true">+</span></button>
+      </div>
+      <p id="status" role="status"></p>
+      <ul id="library" class="library"></ul>
+    </section>
+  </main>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading"><div><p class="eyebrow">Personnalisation</p><h2 id="settings-title">Paramètres</h2></div><form method="dialog"><button aria-label="Fermer les paramètres">✕</button></form></div>
+    <h3>Ambiance</h3>
+    <div id="themes" class="themes">
+      <button data-theme-option="velours" class="swatch velours" aria-pressed="false">Velours</button>
+      <button data-theme-option="minuit" class="swatch minuit" aria-pressed="false">Minuit</button>
+      <button data-theme-option="papier" class="swatch papier" aria-pressed="false">Clair</button>
+      <button data-theme-option="beige" class="swatch beige" aria-pressed="false">Beige</button>
+      <button data-theme-option="neon" class="swatch neon" aria-pressed="false">Néon</button>
+    </div>
+    <section class="theme-special" aria-labelledby="theme-special-title">
+      <h3 id="theme-special-title">✦ Spécial</h3>
+      <button data-theme-option="cwute" class="swatch cwute" aria-pressed="true"><strong>Cwute</strong><small>Noir et rose · Émoticônes animées</small></button>
+    </section>
+    <label class="switch"><span>Fond animé</span><input id="motion" type="checkbox" checked></label>
+    <label class="switch"><span>Afficher les décors et le fond illustré</span><input id="scenery" type="checkbox" checked></label>
+    <h3>Assistant de séance</h3>
+    <label class="switch"><span>Chercher les fiches en ligne à leur ouverture</span><input id="online" type="checkbox" checked></label>
+    <p class="hint">Seuls le titre nettoyé et, si disponible, l’année sont utilisés pour la recherche. TVmaze couvre séries et animés. TMDB nécessite un jeton configuré sur ton serveur.</p>
+    <div id="tmdb-credit" hidden><a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"><img src="/tmdb-logo.svg" alt="TMDB" width="100"></a><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>
+  </dialog>
+
+  <dialog id="add-dialog" aria-labelledby="add-title">
+    <div class="dialog-heading"><div><p class="eyebrow">Vidéothèque</p><h2 id="add-title">Ajouter des vidéos</h2></div><form method="dialog"><button aria-label="Fermer l’ajout">✕</button></form></div>
+    <p>Choisis tes vidéos et leur classement dans la vidéothèque.</p>
+    <form id="add-form" class="add-form">
+      <label class="upload-kind">Classement <select id="upload-kind"><option value="auto">Détection automatique</option><option value="film">Films</option><option value="series">Séries</option><option value="anime">Animés</option></select></label>
+      <label class="file-drop">Fichiers vidéo <input id="pick" type="file" accept="video/*,.mkv,.m4v,.avi,.ts,.wmv,.mpg,.mpeg,.mpv" multiple required></label>
+      <p id="upload-hint" class="hint">La copie est enregistrée dans le dossier principal du serveur.</p>
+      <progress id="upload-progress" max="100" value="0" hidden aria-label="Progression"></progress>
+      <p id="upload-status" role="status"></p>
+      <button id="submit-add" class="primary">Ajouter à la vidéothèque</button>
+    </form>
+  </dialog>
+
+  <dialog id="details-dialog" aria-labelledby="details-title">
+    <div class="dialog-heading"><div><p class="eyebrow">Assistant de séance</p><h2 id="details-title"></h2></div><form method="dialog"><button aria-label="Fermer la fiche">✕</button></form></div>
+    <img id="detail-backdrop" class="detail-backdrop" alt="" hidden>
+    <div class="detail-content">
+      <img id="detail-poster" alt="" width="112" hidden>
+      <div><p class="hint" id="detail-type"></p><p id="summary"></p><p id="details-status" class="hint" role="status"></p><a id="detail-credit" target="_blank" rel="noopener noreferrer" hidden></a></div>
+    </div>
+    <button id="detail-play" class="primary">▶ Lire la vidéo</button>
+  </dialog>
+</body>
+</html>

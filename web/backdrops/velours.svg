@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<defs>
+ <linearGradient id="gold"><stop stop-color="#8d4d51"/><stop offset=".5" stop-color="#eed08a"/><stop offset="1" stop-color="#9f5151"/></linearGradient>
+ <linearGradient id="velvet"><stop stop-color="#210f25"/><stop offset=".62" stop-color="#642944"/><stop offset="1" stop-color="#2f1326"/></linearGradient>
+ <pattern id="fold" width="42" height="1000" patternUnits="userSpaceOnUse"><rect width="42" height="1000" fill="url(#velvet)"/></pattern>
+ <g id="fan" fill="none" stroke="url(#gold)"><path d="M0 0c-15-40-43-58-91-69C-54-113-17-112 0-154c17 42 54 41 91 85C43-58 15-40 0 0Z"/><path d="M0 0-65-77M0 0-32-105M0 0v-137M0 0l32-105M0 0l65-77"/></g>
+ <g id="spark" fill="#f0ca8d"><path d="M0-12 3-3 12 0 3 3 0 12-3 3-12 0-3-3Z"/></g>
+</defs>
+<path d="M0 0h343C313 163 227 139 153 215S42 488 0 510Z" fill="url(#fold)" opacity=".94"/>
+<path d="M1600 0h-343c30 163 116 139 190 215s111 273 153 295Z" fill="url(#fold)" opacity=".94"/>
+<g fill="none" stroke="url(#gold)" stroke-width="2.5" opacity=".7"><path d="M12 0v995m20-995v995m1556-995v995m-20-995v995M0 516Q97 497 162 255T382 0M1600 516q-97-19-162-261T1218 0M0 963h1600M0 976h1600"/><path d="M0 889q87 0 126-115t139-107m1335 222q-87 0-126-115t-139-107" stroke-dasharray="4 9"/></g>
+<g opacity=".65">
+ <use href="#fan" transform="translate(90 948) scale(1.52)"/><use href="#fan" transform="translate(260 948) scale(.8)"/><use href="#fan" transform="translate(1510 948) scale(1.52)"/><use href="#fan" transform="translate(1340 948) scale(.8)"/>
+ <use href="#spark" transform="translate(91 638)"/><use href="#spark" transform="translate(1460 670) scale(1.7)"/><use href="#spark" transform="translate(229 718) scale(.73)"/><use href="#spark" transform="translate(1536 580) scale(.65)"/>
+</g>
+</svg>

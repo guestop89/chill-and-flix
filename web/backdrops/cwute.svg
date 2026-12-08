@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<defs>
+  <pattern id="dot" width="31" height="31" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#f884c4" opacity=".35"/></pattern>
+  <pattern id="tiles" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M40 8 72 40 40 72 8 40Z" fill="none" stroke="#f478b2" opacity=".14"/></pattern>
+  <radialGradient id="rose"><stop stop-color="#97335d" stop-opacity=".47"/><stop offset="1" stop-color="#33102c" stop-opacity="0"/></radialGradient>
+  <path id="star" d="M0-17C2-5 5-2 17 0 5 2 2 5 0 17-2 5-5 2-17 0-5-2-2-5 0-17Z"/>
+  <path id="heart" d="M0 17-16 1C-29-11-9-23 0-12 9-23 29-11 16 1Z"/>
+  <g id="kitty" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M-33-3-36-30-15-17Q0-22 15-17L36-30 33-3c4 32-70 32-66 0Z"/><path d="M-16 1h.1m31.9 0h.1M-6 5q3 5 6 1 3 4 6-1"/></g>
+</defs>
+<rect width="1600" height="1000" fill="url(#dot)"/><rect x="1050" width="550" height="1000" fill="url(#tiles)"/>
+<ellipse cx="1410" cy="800" rx="470" ry="410" fill="url(#rose)"/><ellipse cx="155" cy="145" rx="365" ry="290" fill="url(#rose)"/>
+<g fill="none" stroke="#f96caa" stroke-width="2" opacity=".57"><path d="M-80 235Q30 25 380-40M-65 277Q50 50 445-32M-85 889Q123 683 401 821T899 942t518-122 271-69" stroke-dasharray="5 11"/><circle cx="1458" cy="834" r="208"/><circle cx="1458" cy="834" r="229" stroke-dasharray="3 12"/><path d="M121 567c-79-61-62-172 39-180 69-6 110 40 93 86-13 35-75 47-93 6-9-21 7-40 31-40" opacity=".65"/></g>
+<g fill="#ffadd9" opacity=".68"><use href="#star" transform="translate(94 112) scale(1.8)"/><use href="#star" transform="translate(1422 75)"/><use href="#star" transform="translate(1491 538) scale(1.5)"/><use href="#star" transform="translate(121 843)"/><use href="#star" transform="translate(1331 808)"/><use href="#heart" transform="translate(144 685) rotate(-25)"/><use href="#heart" transform="translate(1458 744) rotate(15) scale(1.6)"/></g>
+<g fill="#28132b" stroke="#f496bd" stroke-width="2" opacity=".86">
+  <rect x="-5" y="-31" width="86" height="58" rx="13" transform="translate(126 210) rotate(-17)"/><rect x="-25" y="-28" width="86" height="58" rx="13" transform="translate(1475 235) rotate(16)"/><rect x="-35" y="-25" width="90" height="54" rx="12" transform="translate(97 753) rotate(-13)"/>
+  <use href="#kitty" transform="translate(131 450) rotate(-12) scale(1.28)" stroke-width="3"/><use href="#kitty" transform="translate(1456 906) rotate(10) scale(1.38)" stroke-width="3"/>
+</g>
+<g fill="#ffd3e9" font-family="monospace" font-weight="bold" font-size="27"><text transform="translate(145 211) rotate(-17)">:3</text><text transform="translate(1464 240) rotate(16)">:D</text><text transform="translate(72 768) rotate(-13)">^_^</text></g>
+</svg>

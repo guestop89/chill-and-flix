@@ -1,5 +1,12 @@
 # Historique
 
+## 0.1.0-alpha.2 — 2026-12-08
+
+- Serveur vidéo privé pour regarder les fichiers de la bibliothèque dans le navigateur, sur le réseau local.
+- Détection et indexation des disques USB, ajout de vidéos depuis le navigateur et classement Films, Séries et Animés.
+- Fiches et illustrations locales, vignettes extraites des vidéos et recherche facultative via TVmaze ou TMDB.
+- Six thèmes personnalisables avec des fonds SVG, dont Cwute, et réglage des animations.
+
 ## 0.1.0-alpha.1 — ALPHA TEST — 2026-11-20
 
 Première version publique de chill&flix pour Linux.

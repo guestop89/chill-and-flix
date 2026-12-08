@@ -1,12 +1,12 @@
 # chill&flix — ALPHA TEST
 
-**Version 0.1.0-alpha.1 · Linux uniquement**
+**Version 0.1.0-alpha.2 · Serveur et application de bureau sous Linux**
 
-Une vidéothèque locale pour retrouver ses films, séries et animés, puis les regarder avec ses sous-titres dans VLC.
+Une vidéothèque privée pour retrouver ses films, séries et animés. Tu peux les lire dans le navigateur sur le réseau local, ou dans VLC avec l’application de bureau.
 
 > Version de test : l’interface et les réglages peuvent évoluer. Aucun film, sous-titre ou catalogue personnel n’est fourni.
 
-## Fonctionnalités
+## Application de bureau
 
 - Trois sections : **Films**, **Séries**, **Animé**.
 - Import de dossiers et sous-dossiers, nettoyage des noms et détection des doublons.
@@ -19,9 +19,9 @@ Une vidéothèque locale pour retrouver ses films, séries et animés, puis les 
 
 Les fichiers vidéo restent à leur emplacement. Retirer un titre de la bibliothèque ne supprime pas sa vidéo.
 
-## Installation
+## Installation de l’application de bureau
 
-Télécharger l’archive de la release **ALPHA TEST**, l’extraire puis ouvrir un terminal dans le dossier extrait.
+Cloner le dépôt ou télécharger l’archive de la branche `main`, puis ouvrir un terminal dans le dossier obtenu. Pour utiliser uniquement le lecteur web, suivre la section **Serveur vidéo sur le réseau local**.
 
 Prérequis : Python 3.10+, PyGObject, GTK 3, Flatpak, VLC via Flathub et `pactl` (PulseAudio ou compatibilité PipeWire).
 
@@ -59,7 +59,32 @@ Pour lancer depuis le dossier source :
 python3 cinema.py
 ```
 
-## Utilisation
+## Serveur vidéo sur le réseau local
+
+Le serveur web fonctionne avec Python 3.10+ sous Linux. **Films & séries** rassemble les vidéos du dossier du serveur et des disques USB détectés. Les onglets **Films**, **Séries** et **Animés** filtrent cette bibliothèque.
+
+```sh
+mkdir -p "$HOME/Films"
+python3 server.py --media "$HOME/Films"
+```
+
+Ouvre `http://127.0.0.1:8765` pour essayer sur le même ordinateur. Pour un autre appareil du réseau local, définis `CHILLFLIX_PASSWORD` et ajoute `--host 0.0.0.0`. Ouvre ensuite `http://IP-DU-SERVEUR:8765` avec le compte `chillflix`. Le serveur utilise HTTP, à réserver à un réseau privé de confiance. Pour un accès distant, place-le derrière un VPN ou un service HTTPS.
+
+### Interface et fiches
+
+Le bouton **+** transfère des fichiers vers le dossier principal du serveur. L’ajout peut classer un épisode à partir du nom du fichier ou garder la catégorie sélectionnée. Les fichiers de même nom dans la même catégorie ne sont pas remplacés. Le thème noir et rose **Cwute**, dans **Paramètres → Spécial**, ajoute une mascotte dessinée en SVG et des émoticônes animées. Chaque thème dispose de son propre fond illustré, visible derrière la vidéothèque. Les préférences de thème et d’animation restent dans le navigateur.
+
+À l’ouverture d’une fiche, le titre est détecté à partir du fichier. Les métadonnées locales sont prioritaires : `Titre.nfo`, `Titre-poster.jpg` et `Titre-fanart.jpg` à côté de la vidéo. Si FFmpeg est disponible sur le serveur, une image extraite de la vidéo sert de vignette. Les résumés et les affiches TVmaze peuvent compléter les fiches de séries et d’animés. Configure `CHILLFLIX_TMDB_TOKEN` (jeton de lecture API TMDB) dans l’environnement du serveur pour aussi chercher les films et enrichir les fonds. Les suggestions externes peuvent être désactivées dans **Paramètres**.
+
+### Disques externes
+
+Le serveur détecte les disques USB montés sous `/run/media`, `/media`, `/mnt` ou `/srv`. Les vidéos apparaissent automatiquement après le montage et disparaissent après le retrait. Aucune copie des vidéos n’est créée. Tu peux utiliser `Films`, `Séries` et `Animés` à n’importe quel niveau du disque pour activer les filtres. À défaut, un nom comme `S01E03` est classé en série.
+
+`--auto-mount` tente de monter les nouveaux disques en lecture seule avec UDisks. Le montage dépend des droits du compte Linux. Pour un serveur sans session graphique, configure sinon le montage par UUID dans Linux sous `/mnt` ou `/srv`. L’option `--no-usb` limite le catalogue au seul dossier indiqué. La clé de récupération étiquetée `WINUSB` est ignorée.
+
+MP4 (H.264/AAC) et WebM sont conseillés. MKV, MOV et les autres formats dépendent de l’appareil. Le serveur ne transcode pas. Le client GTK et VLC restent disponibles pour la lecture locale avec sous-titres externes.
+
+## Utilisation de l’application de bureau
 
 1. Choisir Films, Séries ou Animé.
 2. Cliquer sur **+ Dossier vidéo** et sélectionner le dossier et sa catégorie.
@@ -76,13 +101,13 @@ La sortie et le volume peuvent être modifiés pendant une lecture lancée depui
 
 Le mode automatique choisit une sortie HDMI détectée comme branchée. Sans HDMI disponible, il suit la sortie système. Le son original est recommandé pour commencer ; le profil Dialogues clairs est facultatif. La limite à 100 % évite la suramplification logicielle mais ne garantit pas l’absence de défaut dans le fichier source ou le matériel.
 
-## Données locales
+## Données de l’application de bureau
 
 - Application installée : `${XDG_DATA_HOME:-~/.local/share}/chill-flix/app`.
 - Bibliothèque et préférences : `${XDG_DATA_HOME:-~/.local/share}/chill-flix`.
 - La bibliothèque commence vide et n’est pas synchronisée avec un service externe.
 
-## Limites de l’alpha
+## Limites de l’application de bureau
 
 - Testée sur CachyOS avec PipeWire/PulseAudio et VLC Flatpak.
 - Aucun support Windows ou macOS dans cette version.
@@ -100,5 +125,5 @@ Ouvrir une issue avec la distribution Linux, la version de VLC, les étapes pour
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 -m py_compile cinema.py player.py audio_settings.py install.py
+python3 -m py_compile cinema.py player.py audio_settings.py install.py server.py library.py metadata.py library_extras.py
 ```
