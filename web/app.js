@@ -12,6 +12,7 @@ let diskNames = [];
 let playButton;
 
 function closePlayer(restoreFocus = false) {
+  video.dispatchEvent(new CustomEvent("chillflix:video", { detail: null }));
   video.pause();
   video.removeAttribute("src");
   video.load();
@@ -26,6 +27,7 @@ function play(item, button) {
   element("playing").textContent = item.title;
   panel.hidden = false;
   video.src = item.url;
+  video.dispatchEvent(new CustomEvent("chillflix:video", { detail: item.id }));
   video.play().catch(() => {});
   panel.scrollIntoView({ block: "nearest" });
   video.focus();
@@ -128,10 +130,17 @@ function show(next) {
   if (section !== next) closePlayer();
   section = next;
   for (const control of navigators) control.setAttribute("aria-pressed", String(control.dataset.section === next));
-  element("heading").textContent = titles[next];
-  element("shelf-title").textContent = next === "remote" ? "La vidéothèque" : titles[next] + " à l’affiche";
-  element("search").value = "";
-  render();
+  const stats = next === "stats";
+  element("stats-panel").hidden = !stats;
+  document.querySelector("main").classList.toggle("stats-open", stats);
+  if (!stats) {
+    element("heading").textContent = titles[next];
+    element("shelf-title").textContent = next === "remote" ? "La vidéothèque" : titles[next] + " à l’affiche";
+    element("search").value = "";
+    render();
+  }
+  document.dispatchEvent(new CustomEvent("chillflix:section", { detail: next }));
+
 }
 
 const preferences = { theme: "cwute", motion: true, scenery: true, online: true, dim: false };
@@ -217,6 +226,7 @@ const addDialog = element("add-dialog");
 let uploading = false;
 
 function openAdd(button) {
+  if (section === "stats") show("remote");
   button.classList.remove("pop");
   window.requestAnimationFrame(() => button.classList.add("pop"));
   element("add-form").reset();

@@ -1,6 +1,6 @@
 # chill&flix — ALPHA TEST
 
-**Version 0.1.0-alpha.2 · Serveur et application de bureau sous Linux**
+**Version 0.1.0-alpha.3 · Serveur et application de bureau sous Linux**
 
 Une vidéothèque privée pour retrouver ses films, séries et animés. Tu peux les lire dans le navigateur sur le réseau local, ou dans VLC avec l’application de bureau.
 
@@ -75,6 +75,12 @@ Ouvre `http://127.0.0.1:8765` pour essayer sur le même ordinateur. Pour un autr
 Le bouton **+** transfère des fichiers vers le dossier principal du serveur. L’ajout peut classer un épisode à partir du nom du fichier ou garder la catégorie sélectionnée. Les fichiers de même nom dans la même catégorie ne sont pas remplacés. Le thème noir et rose **Cwute**, dans **Paramètres → Spécial**, ajoute une mascotte dessinée en SVG et des émoticônes animées. Chaque thème dispose de son propre fond illustré, visible derrière la vidéothèque. Les préférences de thème et d’animation restent dans le navigateur.
 
 À l’ouverture d’une fiche, le titre est détecté à partir du fichier. Les métadonnées locales sont prioritaires : `Titre.nfo`, `Titre-poster.jpg` et `Titre-fanart.jpg` à côté de la vidéo. Si FFmpeg est disponible sur le serveur, une image extraite de la vidéo sert de vignette. Les résumés et les affiches TVmaze peuvent compléter les fiches de séries et d’animés. Configure `CHILLFLIX_TMDB_TOKEN` (jeton de lecture API TMDB) dans l’environnement du serveur pour aussi chercher les films et enrichir les fonds. Les suggestions externes peuvent être désactivées dans **Paramètres**.
+
+### Profils et statistiques
+
+Au lancement, choisis un profil ou crée-le avec **+**. Le nom, le genre préféré, l’avatar et les stats sont enregistrés sur le serveur, et suivent le profil d’un appareil à l’autre. Ce sont des profils de la bibliothèque partagée, accessibles aux personnes qui connaissent le mot de passe du serveur.
+
+**Stats** montre les 7 ou 30 derniers jours ou les 12 derniers mois. Le temps est compté pendant la lecture dans le navigateur, sans compter les pauses ou les sauts, à partir de cette version. Le temps de lecture VLC n’est pas suivi. La base SQLite est créée dans le dossier `--media` par défaut. Utilise `--state-dir` pour la placer dans un autre dossier inscriptible.
 
 ### Disques externes
 

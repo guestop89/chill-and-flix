@@ -16,10 +16,12 @@ from urllib.parse import parse_qs, urlsplit
 from library import Library, VIDEO, open_video
 from library_extras import ART, extract_frame, local_info, save_upload, sidecar, validate_upload
 from metadata import recognize, suggest
+from profiles import Profiles
 
 WEB = Path(__file__).with_name("web")
 STATIC = {"/": "index.html", "/app.js": "app.js", "/style.css": "style.css", "/logo.svg": "logo.svg",
-          "/tmdb-logo.svg": "tmdb-logo.svg"}
+          "/tmdb-logo.svg": "tmdb-logo.svg", "/profiles.js": "profiles.js"}
+STATIC.update({f"/avatars/{name}.webp": f"avatars/{name}.webp" for name in ("general", "momotaro", "bunny")})
 STATIC.update({f"/backdrops/{name}.svg": f"backdrops/{name}.svg"
                for name in ("cwute", "velours", "minuit", "papier", "beige", "neon")})
 
@@ -41,8 +43,11 @@ def byte_range(header, size):
 
 
 class LibraryServer(ThreadingHTTPServer):
-    def __init__(self, address, root, password, detect_usb=True, auto_mount=False):
+    def __init__(self, address, root, password, detect_usb=True, auto_mount=False, state_dir=None):
         super().__init__(address, LibraryHandler)
+        state = state_dir or root
+        state.mkdir(mode=0o700, parents=True, exist_ok=True)
+        self.profiles = Profiles(state / ".chillflix-profiles.sqlite3")
         self.library = Library(root, detect_usb, auto_mount)
         self.upload_lock = threading.Lock()
         self.library.refresh()
@@ -103,6 +108,16 @@ class LibraryHandler(BaseHTTPRequestHandler):
                 self.server.library.refresh_requested.set()
             payload = self.server.library.snapshot[1]
             self.respond(json.dumps(payload, ensure_ascii=False).encode(), "application/json; charset=utf-8", send_body)
+        elif route == "/api/profiles":
+            self.json_response(self.server.profiles.list(), send_body)
+        elif route == "/api/stats":
+            params = parse_qs(urlsplit(self.path).query)
+            try:
+                payload = self.server.profiles.stats(params.get("profile", [""])[0], params.get("period", ["week"])[0])
+            except ValueError as exc:
+                self.json_response({"error": str(exc)}, send_body, status=400)
+            else:
+                self.json_response(payload, send_body)
         elif route == "/api/settings":
             self.json_response({"tmdb": bool(os.environ.get("CHILLFLIX_TMDB_TOKEN"))}, send_body)
         elif route.startswith("/api/details/"):
@@ -166,6 +181,9 @@ class LibraryHandler(BaseHTTPRequestHandler):
         if not self.authorized():
             return
         request = urlsplit(self.path)
+        if request.path in {"/api/profiles", "/api/watch"}:
+            self.handle_profile_write(request.path)
+            return
         if request.path != "/api/upload" or self.headers.get("X-ChillFlix-Upload") != "1":
             self.send_error(404)
             return
@@ -198,6 +216,34 @@ class LibraryHandler(BaseHTTPRequestHandler):
             self.json_response({"error": "Le serveur n’a pas pu enregistrer la vidéo."}, status=500)
         finally:
             self.server.upload_lock.release()
+
+    def handle_profile_write(self, route):
+        try:
+            if self.headers.get("X-ChillFlix-Profile") != "1":
+                self.send_error(403)
+                return
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 0 < size <= 4096:
+                raise ValueError("Données invalides.")
+            self.connection.settimeout(8)
+            data = json.loads(self.rfile.read(size))
+            if not isinstance(data, dict):
+                raise ValueError("Données invalides.")
+            if route == "/api/profiles":
+                self.json_response(self.server.profiles.create(data), status=201)
+                return
+            for key, length in (("profile", 32), ("event", 32), ("video", 64)):
+                value = data.get(key)
+                if not isinstance(value, str) or not re.fullmatch(rf"[0-9a-f]{{{length}}}", value):
+                    raise ValueError("Identifiant invalide.")
+            if data["video"] not in self.server.library.snapshot[0]:
+                raise ValueError("Vidéo introuvable.")
+            self.server.profiles.watch(data)
+            self.json_response({"ok": True})
+        except (ValueError, UnicodeError) as exc:
+            self.json_response({"error": str(exc)}, status=400)
+        except (BrokenPipeError, ConnectionResetError, TimeoutError):
+            pass
 
     def serve_video(self, stream, content_type, send_body):
         size = os.fstat(stream.fileno()).st_size
@@ -242,13 +288,14 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-usb", action="store_true", help="désactiver la détection USB")
     parser.add_argument("--auto-mount", action="store_true", help="tenter le montage USB en lecture seule avec UDisks")
+    parser.add_argument("--state-dir", type=Path, help="dossier inscriptible des profils et statistiques")
     args = parser.parse_args()
     password = os.environ.get("CHILLFLIX_PASSWORD")
     if not args.media.is_dir():
         parser.error("le dossier vidéo doit exister")
     if args.host != "127.0.0.1" and not password:
         parser.error("définis CHILLFLIX_PASSWORD pour autoriser l’accès réseau")
-    with LibraryServer((args.host, args.port), args.media, password, not args.no_usb, args.auto_mount) as server:
+    with LibraryServer((args.host, args.port), args.media, password, not args.no_usb, args.auto_mount, args.state_dir) as server:
         print(f"Chill & Flix sur http://{args.host}:{args.port}", flush=True)
         server.serve_forever()
 

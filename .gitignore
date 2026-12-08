@@ -25,3 +25,6 @@ library.json
 audio.json
 .env
 .env.*
+
+# Local profile and viewing database
+.chillflix-profiles.sqlite3*

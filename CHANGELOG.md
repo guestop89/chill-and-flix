@@ -1,5 +1,10 @@
 # Historique
 
+## 0.1.0-alpha.3 — 2026-12-08
+
+- Accueil animé et choix d’un profil avec nom, genre préféré et avatar.
+- Statistiques de visionnage par profil avec courbes sur 7 jours, 30 jours et 12 mois.
+
 ## 0.1.0-alpha.2 — 2026-12-08
 
 - Serveur vidéo privé pour regarder les fichiers de la bibliothèque dans le navigateur, sur le réseau local.

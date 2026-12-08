@@ -7,6 +7,7 @@
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
+  <script src="/profiles.js" defer></script>
 </head>
 <body data-theme="cwute">
   <div class="page-backdrop" aria-hidden="true"></div>
@@ -17,8 +18,9 @@
       <button data-section="film" aria-pressed="false">Films</button>
       <button data-section="series" aria-pressed="false">Séries</button>
       <button data-section="anime" aria-pressed="false">Animés</button>
+      <button data-section="stats" aria-pressed="false">Stats</button>
     </nav>
-    <div class="header-actions"><button class="add" id="add" aria-label="Ajouter des vidéos"><span aria-hidden="true">+</span> Ajouter</button><button id="settings" aria-label="Paramètres">⚙</button></div>
+    <div class="header-actions"><button id="switch-profile" aria-label="Changer de profil">Profil</button><button class="add" id="add" aria-label="Ajouter des vidéos"><span aria-hidden="true">+</span> Ajouter</button><button id="settings" aria-label="Paramètres">⚙</button></div>
   </header>
   <main>
     <section class="hero" aria-labelledby="heading">
@@ -69,6 +71,27 @@
       <p id="status" role="status"></p>
       <ul id="library" class="library"></ul>
     </section>
+    <section class="stats-panel" id="stats-panel" aria-labelledby="stats-title" hidden>
+      <p class="eyebrow">Journal de séance</p>
+      <div class="stats-heading"><h1 id="stats-title">Stats de visionnage</h1>
+        <div class="periods" aria-label="Période">
+          <button data-period="week" aria-pressed="true">Semaine</button>
+          <button data-period="month" aria-pressed="false">Mois</button>
+          <button data-period="year" aria-pressed="false">Année</button>
+        </div>
+      </div>
+      <p id="stats-profile" class="hint"></p>
+      <div class="stats-counters">
+        <div><span>Temps regardé</span><strong id="stat-duration">–</strong></div>
+        <div><span>Vidéos regardées</span><strong id="stat-videos">–</strong></div>
+        <div><span>Jours actifs</span><strong id="stat-days">–</strong></div>
+      </div>
+      <div class="stats-chart">
+        <h2>Temps par période</h2><p id="stats-status" role="status"></p>
+        <div id="chart"></div>
+        <details id="stats-table" hidden><summary>Voir les valeurs</summary><table><thead><tr><th>Date</th><th>Temps regardé</th></tr></thead><tbody id="stats-rows"></tbody></table></details>
+      </div>
+    </section>
   </main>
 
   <dialog id="settings-dialog" aria-labelledby="settings-title">
@@ -114,6 +137,38 @@
       <div><p class="hint" id="detail-type"></p><p id="summary"></p><p id="details-status" class="hint" role="status"></p><a id="detail-credit" target="_blank" rel="noopener noreferrer" hidden></a></div>
     </div>
     <button id="detail-play" class="primary">▶ Lire la vidéo</button>
+  </dialog>
+  <dialog id="welcome" class="welcome" aria-label="Bienvenue et choix du profil">
+    <div id="intro" class="intro">
+      <img src="/logo.svg" alt="" width="68" height="68">
+      <p id="intro-line">Bienvenue…</p>
+      <button id="skip-intro">Passer l’intro</button>
+    </div>
+    <div id="profile-picker" class="profile-picker" hidden>
+      <p class="eyebrow">Chill &amp; Flix</p>
+      <h1>Qui regarde ?</h1>
+      <div id="profile-list" class="profile-list"></div>
+      <p id="profile-status" role="status"></p>
+      <button id="profile-retry" hidden>Réessayer</button>
+      <button id="profile-cancel" hidden>Revenir à la lecture</button>
+    </div>
+    <div id="profile-editor" class="profile-editor" hidden>
+      <p class="eyebrow">Chill &amp; Flix</p><h1>Nouveau profil</h1>
+      <form id="profile-form">
+        <div class="profile-fields">
+          <label>Nom du profil <input id="profile-name" type="text" maxlength="30" required></label>
+          <label>Genre préféré <select id="profile-genre"><option value="">Tous les genres</option><option>Action</option><option>Animation</option><option>Aventure</option><option>Comédie</option><option>Documentaire</option><option>Drame</option><option>Fantastique</option><option>Horreur</option><option>Science-fiction</option><option>Thriller</option></select></label>
+        </div>
+        <fieldset><legend>Avatar</legend><div class="avatar-list" id="avatar-list"></div></fieldset>
+        <details class="avatar-credits"><summary>Crédits des avatars</summary><ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:The_General_(1926)_-_Movie_Poster.png" target="_blank" rel="noopener noreferrer">The General</a> — United Artists, domaine public aux États-Unis.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Momotaro-_Sacred_Sailors_poster.jpg" target="_blank" rel="noopener noreferrer">Momotarō</a> — domaine public selon Wikimedia Commons.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Big.Buck.Bunny.-.Frank.Rinky.Gimera.png" target="_blank" rel="noopener noreferrer">Big Buck Bunny</a> — Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>. Images redimensionnées et recadrées à l’affichage.</li>
+        </ul></details>
+        <p id="profile-create-status" role="status"></p>
+        <div class="profile-actions"><button type="button" id="profile-back">Retour</button><button type="submit" class="primary" id="profile-save">Créer le profil</button></div>
+      </form>
+    </div>
   </dialog>
 </body>
 </html>
